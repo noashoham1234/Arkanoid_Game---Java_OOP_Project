@@ -132,7 +132,7 @@ public class Ball implements Sprite {
         );
 
         // 2.2.3 notify the object & 2.2.4 update velocity
-        this.v = obj.hit(collisionPoint, this.v);
+        this.v = obj.hit(this, collisionPoint, this.v);
     }
 
     public void addToGame(Game g) {

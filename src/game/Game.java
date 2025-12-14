@@ -3,9 +3,12 @@ package game;
 import biuoop.DrawSurface;
 import biuoop.GUI;
 import collision.Collidable;
+import listeners.BlockRemover;
+import listeners.PrintingHitListener;
 import sprites.*;
 import geometry.Point;
 import geometry.Rectangle;
+import util.Counter;
 
 import java.awt.Color;
 
@@ -13,6 +16,8 @@ public class Game {
      private SpriteCollection sprites;
      private GameEnvironment environment;
      private GUI gui;
+    private Counter blockCounter;
+
 
     public Game(){
         this.gui = new GUI("Arkanoid", 800, 600);
@@ -28,7 +33,21 @@ public class Game {
         this.sprites.addSprite(s);
     }
 
+    public void removeSprite(Sprite s) {
+        this.sprites.removeSprite(s);
+    }
+
+    public void removeCollidable(Collidable c) {
+        this.environment.removeCollidable(c);
+    }
+
+
     public void initialize() {
+
+//        PrintingHitListener printer = new PrintingHitListener();
+        this.blockCounter = new Counter();
+        BlockRemover blockRemover = new BlockRemover(this, blockCounter);
+
 
         // קירות
         Block top = new Block(
@@ -47,6 +66,7 @@ public class Game {
                 new Rectangle(new Point(780, 0), 20, 600),
                 java.awt.Color.GRAY);
 
+        // הוספת הבלוקים למשחק
         top.addToGame(this);
         bottom.addToGame(this);
         left.addToGame(this);
@@ -80,7 +100,11 @@ public class Game {
                         colors[row]
                 );
 
+                // הוספת הבלוקים למערך כדי שאם יפגע בהם הכדור נדע והוספתם למשחק עצמו
+//                block.addHitListener(printer);
+                block.addHitListener(blockRemover);
                 block.addToGame(this);
+                blockCounter.increase(1);
             }
         }
 
@@ -103,7 +127,7 @@ public class Game {
         int framesPerSecond = 60;
         int millisecondsPerFrame = 1000 / framesPerSecond;
 
-        while (true) {
+        while (blockCounter.getValue() > 0) {
             long startTime = System.currentTimeMillis();
 
             DrawSurface d = gui.getDrawSurface();
@@ -118,6 +142,8 @@ public class Game {
                 sleeper.sleepFor(milliSecondLeftToSleep);
             }
         }
+
+        this.gui.close();
     }
 
 

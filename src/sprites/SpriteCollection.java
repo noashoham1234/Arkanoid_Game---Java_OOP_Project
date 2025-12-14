@@ -12,6 +12,11 @@ public class SpriteCollection {
         sprites.add(s);
     }
 
+    public void removeSprite(Sprite s) {
+        this.sprites.remove(s);
+    }
+
+
     public void drawAllOn(DrawSurface d) {
         for (Sprite s : sprites) {
             s.drawOn(d);

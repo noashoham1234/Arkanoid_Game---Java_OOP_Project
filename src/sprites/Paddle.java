@@ -8,7 +8,7 @@ import util.Velocity;
 import geometry.Rectangle;
 import geometry.Point;
 
-import java.awt.*;
+import java.awt.Color;
 
 public class Paddle implements Sprite, Collidable {
     private biuoop.KeyboardSensor keyboard;
@@ -85,7 +85,7 @@ public class Paddle implements Sprite, Collidable {
     }
 
     @Override
-    public Velocity hit(Point collisionPoint, Velocity currentVelocity){
+    public Velocity hit(Ball hitter, Point collisionPoint, Velocity currentVelocity){
         double cpX = collisionPoint.getX();
         double left = this.rect.getUpperLeft().getX();
         double width = this.rect.getWidth();
