@@ -4,7 +4,6 @@ import biuoop.DrawSurface;
 import biuoop.GUI;
 import collision.Collidable;
 import listeners.BlockRemover;
-import listeners.PrintingHitListener;
 import sprites.*;
 import geometry.Point;
 import geometry.Rectangle;
@@ -13,10 +12,10 @@ import util.Counter;
 import java.awt.Color;
 
 public class Game {
-     private SpriteCollection sprites;
-     private GameEnvironment environment;
-     private GUI gui;
-    private Counter blockCounter;
+     private final SpriteCollection sprites;
+     private final GameEnvironment environment;
+     private final GUI gui;
+     private Counter blockCounter;
 
 
     public Game(){

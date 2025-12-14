@@ -11,10 +11,10 @@ import geometry.Point;
 import java.awt.Color;
 
 public class Paddle implements Sprite, Collidable {
-    private biuoop.KeyboardSensor keyboard;
+    private final biuoop.KeyboardSensor keyboard;
     private Rectangle rect;
-    private java.awt.Color color;
-    private int speed = 5; // מהירות ברירת מחדל
+    private final java.awt.Color color;
+    private final int speed = 5; // מהירות ברירת מחדל
 
     public Paddle(KeyboardSensor keyboard, Rectangle rect, java.awt.Color color){
         this.keyboard = keyboard;

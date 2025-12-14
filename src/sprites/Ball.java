@@ -10,7 +10,6 @@ import geometry.Point;
 import util.Velocity;
 
 public class Ball implements Sprite {
-    private final double EPS = 0.0001;
     private final int size;
     private final java.awt.Color color;
     private Point location;
@@ -25,8 +24,7 @@ public class Ball implements Sprite {
     }
 
     public Ball(int x, int y, int r, java.awt.Color color){
-        Point center = new Point(x, y);
-        this.location = center;
+        this.location = new Point(x, y);
         this.size = r;
         this.color = color;
     }
@@ -38,9 +36,11 @@ public class Ball implements Sprite {
     public int getY(){
         return (int) this.location.getY();
     }
+
     public int getSize(){
         return this.size;
     }
+
     public java.awt.Color getColor(){
         return this.color;
     }
@@ -77,6 +77,8 @@ public class Ball implements Sprite {
         double nextY = this.location.getY() + v.getY();
 
         // Check horizontal collision
+        double EPS = 0.0001;
+
         if (nextX + size > right - EPS) {
             v = new Velocity(-Math.abs(v.getX()), v.getY());
         } else if (nextX - size < left + EPS) {

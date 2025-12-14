@@ -9,8 +9,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class GameEnvironment {
-    private List<Collidable> collidables;
-//    private
+    private final List<Collidable> collidables;
 
     public GameEnvironment(){
         this.collidables = new ArrayList<>();

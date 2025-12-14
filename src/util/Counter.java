@@ -8,11 +8,6 @@ public class Counter {
         this.value = 0;
     }
 
-    // Initialize the counter to be a specific number
-    public Counter(int value){
-        this.value = value;
-    }
-
     // add number to current count.
     public void increase(int number){
         this.value += number;

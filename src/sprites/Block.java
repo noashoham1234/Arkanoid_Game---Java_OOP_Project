@@ -13,11 +13,10 @@ import java.awt.*;
 import java.util.ArrayList;
 
 public class Block implements Collidable, Sprite, HitNotifier {
-    private final double EPS = 0.0001;
 
-    private Rectangle block;
-    private java.awt.Color color;
-    private ArrayList<HitListener> hitListeners;
+    private final Rectangle block;
+    private final java.awt.Color color;
+    private final ArrayList<HitListener> hitListeners;
 
 
     public Block (Rectangle rect, java.awt.Color color){
@@ -56,7 +55,7 @@ public class Block implements Collidable, Sprite, HitNotifier {
 
     private void notifyHit(Ball hitter) {
         // Make a copy of the hitListeners before iterating over them.
-        ArrayList<HitListener> listeners = new ArrayList<HitListener>(this.hitListeners);
+        ArrayList<HitListener> listeners = new ArrayList<>(this.hitListeners);
         // Notify all listeners about a hit event:
         for (HitListener hl : listeners) {
             hl.hitEvent(this, hitter);
@@ -74,6 +73,8 @@ public class Block implements Collidable, Sprite, HitNotifier {
         double right = left + this.block.getWidth();
         double top = this.block.getUpperLeft().getY();
         double bottom = top + this.block.getHeight();
+
+        double EPS = 0.0001;
 
         if (Math.abs(cpX - left) < EPS || Math.abs(cpX - right) < EPS) {
             dx = -dx;
