@@ -1,3 +1,5 @@
+package Ass1;
+
 import biuoop.DrawSurface;
 import biuoop.GUI;
 import geometry.Line;

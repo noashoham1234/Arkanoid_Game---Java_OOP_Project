@@ -1,4 +1,4 @@
-package tests;
+package Ass1.tests;
 
 import biuoop.GUI;
 import biuoop.DrawSurface;

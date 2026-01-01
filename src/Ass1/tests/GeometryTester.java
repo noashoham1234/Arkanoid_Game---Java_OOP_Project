@@ -1,4 +1,4 @@
-package tests;
+package Ass1.tests;
 
 import geometry.Line;
 import geometry.Point;
@@ -95,7 +95,7 @@ public class GeometryTester {
     }
 
     /**
-     * Main method, running tests on both the point and the line classes.
+     * Main method, running Ass1.tests on both the point and the line classes.
      * @param args ignored.
      */
     public static void main(String[] args) {
@@ -103,6 +103,6 @@ public class GeometryTester {
         if (tester.testPoint() && tester.testLine())
             System.out.println("Test Completed Successfully!");
         else
-            System.out.println("Found failing tests.");
+            System.out.println("Found failing Ass1.tests.");
     }
 }

@@ -1,3 +1,5 @@
+package Ass1;
+
 import geometry.Point;
 
 public class Line2 {

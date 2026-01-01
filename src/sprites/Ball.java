@@ -141,6 +141,10 @@ public class Ball implements Sprite {
         g.addSprite(this);
     }
 
+    public void removeFromGame(Game game) {
+        game.removeSprite(this);
+    }
+
 
 
 }

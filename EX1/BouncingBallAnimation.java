@@ -25,7 +25,7 @@ public class BouncingBallAnimation {
         BouncingBallAnimation b = new BouncingBallAnimation();
 
         if (args.length != 4) {
-            System.out.println("Usage: java BouncingBallAnimation <x> <y> <angle> <speed>");
+            System.out.println("Usage: java Ass1.BouncingBallAnimation <x> <y> <angle> <speed>");
             return;
         }
 

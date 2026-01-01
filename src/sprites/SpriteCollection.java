@@ -18,13 +18,17 @@ public class SpriteCollection {
 
 
     public void drawAllOn(DrawSurface d) {
-        for (Sprite s : sprites) {
+        List<Sprite> spritesCopy = new ArrayList<>(this.sprites);
+
+        for (Sprite s : spritesCopy) {
             s.drawOn(d);
         }
     }
 
     public void notifyAllTimePassed() {
-        for (Sprite s : sprites) {
+        List<Sprite> spritesCopy = new ArrayList<>(this.sprites);
+
+        for (Sprite s : spritesCopy) {
             s.timePassed();
         }
     }
