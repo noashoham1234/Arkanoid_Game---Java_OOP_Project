@@ -1,6 +1,6 @@
 package listeners;
 
-import game.Game;
+import game.GameLevel;
 import util.Counter;
 import sprites.Ball;
 import sprites.Block;
@@ -8,10 +8,10 @@ import sprites.Block;
 // a BlockRemover is in charge of removing blocks from the game, as well as keeping count
 // of the number of blocks that remain.
 public class BlockRemover implements HitListener {
-    private final Game game;
+    private final GameLevel game;
     private final Counter remainingBlocks;
 
-    public BlockRemover(Game game, Counter remainingBlocks) {
+    public BlockRemover(GameLevel game, Counter remainingBlocks) {
         this.game = game;
         this.remainingBlocks = remainingBlocks;
     }

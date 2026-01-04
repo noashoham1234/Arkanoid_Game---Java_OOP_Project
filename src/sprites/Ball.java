@@ -3,7 +3,7 @@ package sprites;
 import biuoop.DrawSurface;
 import collision.Collidable;
 import collision.CollisionInfo;
-import game.Game;
+import game.GameLevel;
 import game.GameEnvironment;
 import geometry.Line;
 import geometry.Point;
@@ -137,11 +137,11 @@ public class Ball implements Sprite {
         this.v = obj.hit(this, collisionPoint, this.v);
     }
 
-    public void addToGame(Game g) {
+    public void addToGame(GameLevel g) {
         g.addSprite(this);
     }
 
-    public void removeFromGame(Game game) {
+    public void removeFromGame(GameLevel game) {
         game.removeSprite(this);
     }
 

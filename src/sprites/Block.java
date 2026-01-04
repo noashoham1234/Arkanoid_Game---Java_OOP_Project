@@ -2,7 +2,7 @@ package sprites;
 
 import biuoop.DrawSurface;
 import collision.Collidable;
-import game.Game;
+import game.GameLevel;
 import listeners.HitListener;
 import listeners.HitNotifier;
 import util.Velocity;
@@ -89,12 +89,12 @@ public class Block implements Collidable, Sprite, HitNotifier {
         return new Velocity(dx, dy);
     }
 
-    public void addToGame(Game g) {
+    public void addToGame(GameLevel g) {
         g.addSprite(this);
         g.addCollidable(this);
     }
 
-    public void removeFromGame(Game game) {
+    public void removeFromGame(GameLevel game) {
         game.removeSprite(this);
         game.removeCollidable(this);
     }

@@ -3,7 +3,7 @@ package sprites;
 import biuoop.DrawSurface;
 import biuoop.KeyboardSensor;
 import collision.Collidable;
-import game.Game;
+import game.GameLevel;
 import util.Velocity;
 import geometry.Rectangle;
 import geometry.Point;
@@ -14,13 +14,13 @@ public class Paddle implements Sprite, Collidable {
     private final biuoop.KeyboardSensor keyboard;
     private Rectangle rect;
     private final java.awt.Color color;
-    private final int speed = 5; // מהירות ברירת מחדל
+    private int speed;
 
-    public Paddle(KeyboardSensor keyboard, Rectangle rect, java.awt.Color color){
+    public Paddle(KeyboardSensor keyboard, Rectangle rect, java.awt.Color color, int speed){
         this.keyboard = keyboard;
         this.rect = rect;
         this.color = color;
-//        this.speed = speed;
+        this.speed = speed;
     }
 
 
@@ -128,8 +128,13 @@ public class Paddle implements Sprite, Collidable {
     }
 
     // Add this paddle to the game.
-    public void addToGame(Game g){
+    public void addToGame(GameLevel g){
         g.addSprite(this);
         g.addCollidable(this);
     }
+
+    public void setSpeed(int speed) {
+        this.speed = speed;
+    }
+
 }
