@@ -1,4 +1,4 @@
-🎮 Arkanoid Game — Java OOP Project
+🎮 Arkanoid Game - Java OOP Project
 Overview
 
 This project is a full implementation of the classic Arkanoid / Breakout game written in Java.
